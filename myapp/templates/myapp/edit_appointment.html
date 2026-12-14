@@ -14,12 +14,6 @@
             {% csrf_token %}
             <div class="row">
                 <div class="input-field col s12">
-                    {{ form.destination.label_tag }}
-                    {{ form.destination }}
-                </div>
-            </div>
-            <div class="row">
-                <div class="input-field col s12">
                     {{ form.date.label_tag }}
                     <input type="text" id="id_date" name="date" class="datepicker" value="{{ form.date.value|date:'Y-m-d' }}">
                 </div>

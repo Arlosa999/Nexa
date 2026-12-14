@@ -15,20 +15,14 @@
             {% csrf_token %}
             <div class="row">
                 <div class="input-field col s12">
-                    {{ form.name.label_tag }}
-                    {{ form.name }}
-                </div>
-            </div>
-            <div class="row">
-                <div class="input-field col s12">
                     {{ form.date.label_tag }}
-                    <input type="text" id="id_date" name="date" class="datepicker" value="{{ form.date.value }}">
+                    <input type="text" id="id_date" name="date" class="datepicker" value="{{ form.date.value|default_if_none:'' }}">
                 </div>
             </div>
             <div class="row">
                 <div class="input-field col s12">
                     {{ form.notes.label_tag }}
-                    <input type="text" id="id_notes" name="notes" class="text" value="{{ form.notes.value }}">
+                    <input type="text" id="id_notes" name="notes" class="text" value="{{ form.notes.value|default_if_none:'' }}">
                 </div>
             </div>
             <button class="btn waves-effect waves-light" type="submit">Create Appointment</button>
